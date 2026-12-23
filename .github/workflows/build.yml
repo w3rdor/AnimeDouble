@@ -1,0 +1,14 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -E tar xf AnimeDouble.zip
+      - run: cmake -S AnimeDouble -B build
+      - run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AnimeDouble-Windows
+          path: build/AnimeDouble_artefacts/Release/VST3
